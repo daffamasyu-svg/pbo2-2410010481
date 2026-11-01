@@ -62,4 +62,4 @@ https://drive.google.com/file/d/1Az06HkO_cWwx2xFSzICDw447Mj46Qe1a/view?usp=shari
 
 ## Deklarasi Penggunaan AI
 
-Saya menggunakan Claude (Anthropic) untuk: [SESUAIKAN DENGAN YANG SEBENARNYA, contoh: memahami langkah-langkah praktikum, membantu menyusun kerangka kode `BukuTableModel`, `DialogBuku`, dan `KatalogBuku`, membantu mencari penyebab error saat mengetik kode, dan membantu menyusun README ini]. Seluruh kode saya ketik, jalankan, dan uji sendiri di NetBeans.
+Saya menggunakan Claude (Anthropic) untuk: membantu saya mengatur pengerjaan membuat struktur langkah pengerjaan, membantu memperbaiki eror. Seluruh kode saya ketik, jalankan, dan uji sendiri di NetBeans.
