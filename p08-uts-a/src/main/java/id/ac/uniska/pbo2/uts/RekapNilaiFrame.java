@@ -28,6 +28,8 @@ public class RekapNilaiFrame extends javax.swing.JFrame {
         txtTugas.putClientProperty("JTextField.placeholderText", "0 sampai 100");
         txtUts.putClientProperty("JTextField.placeholderText", "0 sampai 100");
         txtUas.putClientProperty("JTextField.placeholderText", "0 sampai 100");
+        getRootPane().setDefaultButton(btnSimpan);
+        perbaruiRingkasan();
 }
 
     /**
@@ -77,6 +79,7 @@ public class RekapNilaiFrame extends javax.swing.JFrame {
         btnSimpan.addActionListener(this::btnSimpanActionPerformed);
 
         btnBersihkan.setText("Bersihkan");
+        btnBersihkan.addActionListener(this::btnBersihkanActionPerformed);
 
         javax.swing.GroupLayout pnlFormLayout = new javax.swing.GroupLayout(pnlForm);
         pnlForm.setLayout(pnlFormLayout);
@@ -212,6 +215,11 @@ public class RekapNilaiFrame extends javax.swing.JFrame {
     perbaruiRingkasan();      
     }//GEN-LAST:event_btnSimpanActionPerformed
 
+    private void btnBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBersihkanActionPerformed
+    kosongkanForm();
+    lblError.setText("");        
+    }//GEN-LAST:event_btnBersihkanActionPerformed
+
     private void kosongkanForm() {
     txtNpm.setText("");
     txtNama.setText("");
@@ -244,24 +252,7 @@ public class RekapNilaiFrame extends javax.swing.JFrame {
      * @param args the command line arguments
      */
     public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
+        com.formdev.flatlaf.FlatLightLaf.setup();
         java.awt.EventQueue.invokeLater(() -> new RekapNilaiFrame().setVisible(true));
     }
 
