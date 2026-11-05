@@ -1,8 +1,10 @@
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  */
+// Nama : Daffa masyu abas
+// NPM  : 2410010481
 
-package id.ac.uniska.pbo2.p08;
+package id.ac.uniska.pbo2.uts;
 
 /**
  *
