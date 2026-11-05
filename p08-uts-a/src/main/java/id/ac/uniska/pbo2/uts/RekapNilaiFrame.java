@@ -6,6 +6,8 @@
 // NPM  : 2410010481
 package id.ac.uniska.pbo2.uts;
 
+
+
 /**
  *
  * @author lenov
@@ -17,9 +19,16 @@ public class RekapNilaiFrame extends javax.swing.JFrame {
     /**
      * Creates new form RekapNilaiFrame
      */
+    private final NilaiTableModel model = new NilaiTableModel();
+
     public RekapNilaiFrame() {
         initComponents();
-    }
+        tblMahasiswa.setModel(model);
+        txtNpm.putClientProperty("JTextField.placeholderText", "10 digit angka");
+        txtTugas.putClientProperty("JTextField.placeholderText", "0 sampai 100");
+        txtUts.putClientProperty("JTextField.placeholderText", "0 sampai 100");
+        txtUas.putClientProperty("JTextField.placeholderText", "0 sampai 100");
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -36,7 +45,7 @@ public class RekapNilaiFrame extends javax.swing.JFrame {
         jLabel3 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
         jLabel5 = new javax.swing.JLabel();
-        txtNPM = new javax.swing.JTextField();
+        txtNpm = new javax.swing.JTextField();
         txtNama = new javax.swing.JTextField();
         txtTugas = new javax.swing.JTextField();
         txtUts = new javax.swing.JTextField();
@@ -45,6 +54,7 @@ public class RekapNilaiFrame extends javax.swing.JFrame {
         btnSimpan = new javax.swing.JButton();
         btnBersihkan = new javax.swing.JButton();
         scrTabel = new javax.swing.JScrollPane();
+        tblMahasiswa = new javax.swing.JTable();
         lblRingkasan = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -60,9 +70,11 @@ public class RekapNilaiFrame extends javax.swing.JFrame {
 
         jLabel5.setText("Nilai UAS");
 
-        lblError.setBackground(new java.awt.Color(255, 0, 51));
+        lblError.setBackground(new java.awt.Color(255, 255, 255));
+        lblError.setForeground(new java.awt.Color(255, 0, 51));
 
         btnSimpan.setText("Simpan");
+        btnSimpan.addActionListener(this::btnSimpanActionPerformed);
 
         btnBersihkan.setText("Bersihkan");
 
@@ -90,19 +102,19 @@ public class RekapNilaiFrame extends javax.swing.JFrame {
                                     .addComponent(jLabel4)
                                     .addComponent(jLabel5))
                                 .addGap(10, 10, 10)))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(pnlFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(txtUts, javax.swing.GroupLayout.DEFAULT_SIZE, 254, Short.MAX_VALUE)
                             .addComponent(txtUas)
-                            .addComponent(txtNPM, javax.swing.GroupLayout.PREFERRED_SIZE, 236, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(txtNama)
-                            .addComponent(txtTugas)))
+                            .addComponent(txtTugas)
+                            .addComponent(txtNpm)))
                     .addGroup(pnlFormLayout.createSequentialGroup()
                         .addGap(19, 19, 19)
                         .addComponent(btnSimpan)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(btnBersihkan)
-                        .addGap(0, 0, Short.MAX_VALUE)))
-                .addGap(14, 14, 14))
+                        .addComponent(btnBersihkan)))
+                .addGap(9, 9, 9))
         );
         pnlFormLayout.setVerticalGroup(
             pnlFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -110,7 +122,7 @@ public class RekapNilaiFrame extends javax.swing.JFrame {
                 .addGap(23, 23, 23)
                 .addGroup(pnlFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel1)
-                    .addComponent(txtNPM, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txtNpm, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(20, 20, 20)
                 .addGroup(pnlFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(txtNama, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -137,15 +149,98 @@ public class RekapNilaiFrame extends javax.swing.JFrame {
         );
 
         getContentPane().add(pnlForm, java.awt.BorderLayout.WEST);
+
+        tblMahasiswa.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null}
+            },
+            new String [] {
+                "NPM", "Nama", "Tugas", "UTS", "UAS", "Akhir", "Huruf"
+            }
+        ));
+        scrTabel.setViewportView(tblMahasiswa);
+
         getContentPane().add(scrTabel, java.awt.BorderLayout.CENTER);
 
-        lblRingkasan.setText("jLabel1");
+        lblRingkasan.setText("Jumlah mahasiswa: 0, rata-rata nilai akhir: 0,00");
         getContentPane().add(lblRingkasan, java.awt.BorderLayout.SOUTH);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    /**
+    private void btnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSimpanActionPerformed
+    String npm = txtNpm.getText().trim();
+    String nama = txtNama.getText().trim();
+    String tugas = txtTugas.getText().trim();
+    String uts = txtUts.getText().trim();
+    String uas = txtUas.getText().trim();
+
+    lblError.setText("");
+
+    if (!npm.matches("\\d{10}")) {
+        tampilkanError("NPM harus 10 digit angka", txtNpm);
+        return;
+    }
+    if (model.npmSudahAda(npm)) {
+        tampilkanError("NPM " + npm + " sudah terdaftar", txtNpm);
+        return;
+    }
+    if (nama.isEmpty()) {
+        tampilkanError("Nama wajib diisi", txtNama);
+        return;
+    }
+    if (!nilaiValid(tugas)) {
+        tampilkanError("Nilai Tugas harus angka bulat 0 sampai 100", txtTugas);
+        return;
+    }
+    if (!nilaiValid(uts)) {
+        tampilkanError("Nilai UTS harus angka bulat 0 sampai 100", txtUts);
+        return;
+    }
+    if (!nilaiValid(uas)) {
+        tampilkanError("Nilai UAS harus angka bulat 0 sampai 100", txtUas);
+        return;
+    }
+
+    model.tambah(new NilaiMahasiswa(npm, nama,
+            Integer.parseInt(tugas), Integer.parseInt(uts), Integer.parseInt(uas)));
+
+    kosongkanForm();
+    perbaruiRingkasan();      
+    }//GEN-LAST:event_btnSimpanActionPerformed
+
+    private void kosongkanForm() {
+    txtNpm.setText("");
+    txtNama.setText("");
+    txtTugas.setText("");
+    txtUts.setText("");
+    txtUas.setText("");
+    txtNpm.requestFocus();
+    }
+
+    private void perbaruiRingkasan() {
+        lblRingkasan.setText(String.format(java.util.Locale.forLanguageTag("id-ID"),
+            "Jumlah mahasiswa: %d, rata-rata nilai akhir: %.2f",
+            model.getJumlah(), model.getRataRata()));
+    }
+    
+    private void tampilkanError(String pesan, javax.swing.JTextField field) {
+    lblError.setText(pesan);
+    field.requestFocus();
+    }   
+
+    private boolean nilaiValid(String teks) {
+        try {
+            int angka = Integer.parseInt(teks);
+            return angka >= 0 && angka <= 100;
+        } catch (NumberFormatException e) {
+            return false;
+        }
+    }
+        /**
      * @param args the command line arguments
      */
     public static void main(String args[]) {
@@ -182,8 +277,9 @@ public class RekapNilaiFrame extends javax.swing.JFrame {
     private javax.swing.JLabel lblRingkasan;
     private javax.swing.JPanel pnlForm;
     private javax.swing.JScrollPane scrTabel;
-    private javax.swing.JTextField txtNPM;
+    private javax.swing.JTable tblMahasiswa;
     private javax.swing.JTextField txtNama;
+    private javax.swing.JTextField txtNpm;
     private javax.swing.JTextField txtTugas;
     private javax.swing.JTextField txtUas;
     private javax.swing.JTextField txtUts;
