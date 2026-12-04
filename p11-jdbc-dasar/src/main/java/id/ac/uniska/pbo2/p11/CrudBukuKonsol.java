@@ -1,0 +1,87 @@
+package id.ac.uniska.pbo2.p11;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+
+/** Contoh CRUD buku P11: INSERT, SELECT, UPDATE, DELETE memakai parameter SQL. */
+public class CrudBukuKonsol {
+    public static void main(String[] args) {
+        try {
+            tampilkanSemua();
+            int id = tambah("PBO-101", "Pemrograman Java Dasar", "Rina Wati", 2024, 3);
+            System.out.println("Buku baru disimpan dengan ID " + id);
+            ubahStok(id, 5);
+            cariJudul("java");
+            hapus(id);
+            tampilkanSemua();
+        } catch (SQLException | IllegalStateException e) {
+            System.err.println("CRUD buku gagal: " + e.getMessage());
+            System.exit(1);
+        }
+    }
+
+    public static int tambah(String kode, String judul, String penulis, int tahun, int stok)
+            throws SQLException {
+        String sql = "INSERT INTO buku (kode, judul, penulis, tahun, stok) VALUES (?, ?, ?, ?, ?)";
+        try (Connection conn = KoneksiDatabase.buka();
+             PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+            ps.setString(1, kode);
+            ps.setString(2, judul);
+            ps.setString(3, penulis);
+            ps.setInt(4, tahun);
+            ps.setInt(5, stok);
+            ps.executeUpdate();
+            try (ResultSet keys = ps.getGeneratedKeys()) {
+                if (keys.next()) return keys.getInt(1);
+                throw new SQLException("ID buku tidak dikembalikan MySQL.");
+            }
+        }
+    }
+
+    public static void tampilkanSemua() throws SQLException {
+        String sql = "SELECT id, kode, judul, stok FROM buku ORDER BY kode";
+        try (Connection conn = KoneksiDatabase.buka();
+             PreparedStatement ps = conn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            System.out.println("\nDaftar buku:");
+            while (rs.next()) {
+                System.out.printf("%3d %-8s %-32s stok %d%n", rs.getInt("id"),
+                        rs.getString("kode"), rs.getString("judul"), rs.getInt("stok"));
+            }
+        }
+    }
+
+    public static void cariJudul(String kata) throws SQLException {
+        String sql = "SELECT kode, judul FROM buku WHERE judul LIKE ? ORDER BY judul";
+        try (Connection conn = KoneksiDatabase.buka();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, "%" + kata + "%");
+            try (ResultSet rs = ps.executeQuery()) {
+                System.out.println("\nHasil pencarian \"" + kata + "\":");
+                while (rs.next()) System.out.println(rs.getString("kode") + " " + rs.getString("judul"));
+            }
+        }
+    }
+
+    public static int ubahStok(int id, int stok) throws SQLException {
+        String sql = "UPDATE buku SET stok = ? WHERE id = ?";
+        try (Connection conn = KoneksiDatabase.buka();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, stok);
+            ps.setInt(2, id);
+            return ps.executeUpdate();
+        }
+    }
+
+    public static int hapus(int id) throws SQLException {
+        String sql = "DELETE FROM buku WHERE id = ?";
+        try (Connection conn = KoneksiDatabase.buka();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, id);
+            return ps.executeUpdate();
+        }
+    }
+}
