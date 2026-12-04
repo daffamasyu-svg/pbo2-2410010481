@@ -4,6 +4,12 @@ Nama: Daffa Masyu Abas
 NPM: 2410010481  
 Kelas: 5B REG BJM
 
+## Screenshot Hasil CRUD Anggota
+
+Berikut merupakan hasil eksekusi program `CrudAnggotaKonsol` yang mencakup proses tambah data, pencarian nama, perubahan email, dan penghapusan data anggota.
+
+![Keluaran CRUD Anggota](jawaban/KeluaranCrudAnggotaKonsol.png)
+
 ## Eksperimen Praktikum 6
 
 1. **Laragon dihentikan, kemudian `UjiKoneksi` dijalankan.**  
