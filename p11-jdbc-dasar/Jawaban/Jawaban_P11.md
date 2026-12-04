@@ -8,7 +8,7 @@ Kelas: 5B REG BJM
 
 Berikut merupakan hasil eksekusi program `CrudAnggotaKonsol` yang mencakup proses tambah data, pencarian nama, perubahan email, dan penghapusan data anggota.
 
-![Keluaran CRUD Anggota](jawaban/KeluaranCrudAnggotaKonsol.png)
+![Keluaran CRUD Anggota](Jawaban/KeluaranCrudAnggotaKonsol.png)
 
 ## Eksperimen Praktikum 6
 
