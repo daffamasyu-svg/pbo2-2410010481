@@ -8,7 +8,11 @@ Kelas: 5B REG BJM
 
 Berikut merupakan hasil eksekusi program `CrudAnggotaKonsol` yang mencakup proses tambah data, pencarian nama, perubahan email, dan penghapusan data anggota.
 
+<<<<<<< HEAD
 ![Keluaran CRUD Anggota](KeluaranCrudAnggotaKonsol.png)
+=======
+![Keluaran CRUD Anggota](Jawaban/KeluaranCrudAnggotaKonsol.png)
+>>>>>>> 66b5eae01b3f1d28b595bf3caeb84d5b2047ca33
 
 ## Eksperimen Praktikum 6
 
@@ -49,6 +53,9 @@ Anggota tersebut sudah digunakan pada tabel `peminjaman` melalui `anggota_id`. F
 
 Saya menggunakan ChatGPT untuk membantu membaca dan memahami Modul P11, meninjau proyek P10, membantu implementasi koneksi JDBC dan CRUD sesuai modul, serta menyusun draf jawaban eksperimen dan refleksi. Saya tetap perlu menjalankan dan memeriksa aplikasi pada lingkungan NetBeans dan MySQL saya sendiri.
 
+<<<<<<< HEAD
 ## Checklist pengumpulan
 
 
+=======
+>>>>>>> 66b5eae01b3f1d28b595bf3caeb84d5b2047ca33
