@@ -43,13 +43,3 @@ Anggota tersebut sudah digunakan pada tabel `peminjaman` melalui `anggota_id`. F
 
 Saya menggunakan ChatGPT untuk membantu membaca dan memahami Modul P11, meninjau proyek P10, membantu implementasi koneksi JDBC dan CRUD sesuai modul, serta menyusun draf jawaban eksperimen dan refleksi. Saya tetap perlu menjalankan dan memeriksa aplikasi pada lingkungan NetBeans dan MySQL saya sendiri.
 
-## Checklist pengumpulan
-
-- [ ] Repository berisi proyek Maven SiPerpus dan `CrudAnggotaKonsol`.
-- [ ] `config.example.properties` ikut disimpan di repository.
-- [ ] `config.properties` tidak muncul pada `git status`.
-- [ ] Database SQL berhasil dijalankan.
-- [ ] `UjiKoneksi` berhasil menampilkan MySQL dan nama database.
-- [ ] `CrudAnggotaKonsol` berhasil dijalankan dan keluarannya diambil sebagai screenshot.
-- [ ] Jawaban eksperimen dan deklarasi penggunaan AI disertakan.
-- [ ] Commit dibuat dengan pesan yang menjelaskan perubahan.
