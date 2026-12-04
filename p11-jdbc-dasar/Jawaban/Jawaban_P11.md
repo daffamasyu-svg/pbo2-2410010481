@@ -11,8 +11,7 @@ Berikut merupakan hasil eksekusi program `CrudAnggotaKonsol` yang mencakup prose
 <<<<<<< HEAD
 ![Keluaran CRUD Anggota](KeluaranCrudAnggotaKonsol.png)
 =======
-![Keluaran CRUD Anggota](Jawaban/KeluaranCrudAnggotaKonsol.png)
->>>>>>> 66b5eae01b3f1d28b595bf3caeb84d5b2047ca33
+
 
 ## Eksperimen Praktikum 6
 
