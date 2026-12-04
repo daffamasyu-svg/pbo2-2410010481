@@ -4,6 +4,12 @@ Nama: Daffa Masyu Abas
 NPM: 2410010481  
 Kelas: 5B REG BJM
 
+## Screenshot Hasil CRUD Anggota
+
+Berikut merupakan hasil eksekusi program `CrudAnggotaKonsol` yang mencakup proses tambah data, pencarian nama, perubahan email, dan penghapusan data anggota.
+
+![Keluaran CRUD Anggota](KeluaranCrudAnggotaKonsol.png)
+
 ## Eksperimen Praktikum 6
 
 1. **Laragon dihentikan, kemudian `UjiKoneksi` dijalankan.**  
@@ -45,11 +51,4 @@ Saya menggunakan ChatGPT untuk membantu membaca dan memahami Modul P11, meninjau
 
 ## Checklist pengumpulan
 
-- [ ] Repository berisi proyek Maven SiPerpus dan `CrudAnggotaKonsol`.
-- [ ] `config.example.properties` ikut disimpan di repository.
-- [ ] `config.properties` tidak muncul pada `git status`.
-- [ ] Database SQL berhasil dijalankan.
-- [ ] `UjiKoneksi` berhasil menampilkan MySQL dan nama database.
-- [ ] `CrudAnggotaKonsol` berhasil dijalankan dan keluarannya diambil sebagai screenshot.
-- [ ] Jawaban eksperimen dan deklarasi penggunaan AI disertakan.
-- [ ] Commit dibuat dengan pesan yang menjelaskan perubahan.
+
