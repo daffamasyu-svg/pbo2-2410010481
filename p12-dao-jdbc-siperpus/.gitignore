@@ -1,0 +1,12 @@
+# Maven
+target/
+
+# Kredensial database lokal (jangan commit)
+config.properties
+
+# Pengaturan pribadi NetBeans
+nbproject/private/
+nbactions.xml
+build/
+dist/
+*.class
